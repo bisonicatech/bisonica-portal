@@ -31,6 +31,7 @@ Free for everyone. Safety features are never behind Premium.
 - User guide and website: describe the feature and point families to the Herbert Protocol (UK police scheme) and iPhone Find My / location sharing.
 
 ### Suggested (not yet agreed)
+- **Family photos ("Who's this?")**: the family adds photos with names and a short line ("Sarah, your daughter") that the clock shows during the day, to keep familiar faces familiar. Needs photo storage on the server, a size limit, and deletion with the family's data. **When it ships, update Google Play Data safety (Photos and videos: collected, optional, app functionality), Apple App Privacy (Photos or Videos) and the privacy policy.**
 - **I'm okay button inside the check-in notification**, so check-ins can be answered from the lock screen or an Apple Watch (about a day's work).
 - **Apple Watch face complication** showing the part of the day and the current message (1–2 weeks).
 - **Full Apple Watch app** (3–4 weeks or more), and later Wear OS.
