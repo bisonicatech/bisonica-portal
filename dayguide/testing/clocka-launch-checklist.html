@@ -1,0 +1,237 @@
+<title>Clocka Testing Checklist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap">
+<style>
+/* VOICE everyday: a calm, step-by-step task list for one busy founder
+   IDEA Clocka's own clock face: every finished step lights up one tick around the dial
+   PICTURE the dial in the header band, filling as steps are ticked; the list itself is the content
+   COLOUR Clocka navy ground for the band, white paper, sunshine yellow for done, soft green ticks
+   TYPE Lexend (Clocka's friendly geometric voice) + Atkinson Hyperlegible for long instructions
+   LAYOUT laptop: dial right of title in the band, then one readable column of numbered steps; phone: title, dial, list */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0e1320);--paper:light-dark(#ffffff,#161d2e);--ink:light-dark(#18203a,#e7ebf5);--muted:light-dark(#566079,#a3adc4);--line:light-dark(#dce1ec,#2a3349);--navy:#1f3b73;--navy-ink:light-dark(#1f3b73,#a9c0ff);--sun:#ffd447;--sun-soft:light-dark(#fff5cf,#3a3215);--ok:light-dark(#1e7a3c,#7fd69a);--code:light-dark(#eef1f8,#0b1019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',Verdana,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.top .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+h1,h2,h3{font-family:Lexend,'Avenir Next',sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+.top p{color:#d3dcf3;margin:12px 0 0;max-width:56ch}
+.dial{width:190px;height:190px}
+.count{font:700 15px Lexend,sans-serif;color:var(--sun);margin-top:14px}
+main{max-width:1000px;margin:0 auto}
+section{margin-top:34px}
+.phase{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.phase h2{font-size:26px;color:var(--navy-ink)}
+.where{font-size:15px;color:var(--muted)}
+ol{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.box{appearance:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--navy-ink);background:var(--paper);cursor:pointer;display:grid;place-items:center;margin-top:2px}
+.box::after{content:"";width:10px;height:17px;border:solid transparent;border-width:0 4px 4px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.box:checked{background:var(--ok);border-color:var(--ok)}
+.box:checked::after{border-color:#fff}
+.box:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.step h3{font-size:19px;padding-top:5px}
+.num{color:var(--muted);font-weight:500;margin-right:6px}
+.done h3{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.body{margin-top:6px;display:grid;gap:8px}
+.body p,.body ul{margin:0}
+.body ul{padding-left:1.2em;display:grid;gap:4px}
+.ui{font-weight:700;color:var(--navy-ink)}
+.tip{background:var(--sun-soft);border-radius:10px;padding:10px 14px;font-size:16px}
+.copy{background:var(--code);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copy pre{margin:0;padding:12px 14px;font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy button{display:block;width:100%;border:0;border-top:1px solid var(--line);background:var(--paper);color:var(--navy-ink);font:700 15px Lexend,sans-serif;padding:10px;cursor:pointer;min-height:44px}
+.copy button:hover{background:var(--sun-soft)}
+.copy button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.reset{margin:32px 0 48px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:10px 18px;font:15px Lexend,sans-serif;cursor:pointer;min-height:44px}
+.foot{color:var(--muted);font-size:15px;margin-bottom:40px}
+a{color:var(--navy-ink)}
+@media(max-width:600px){.top .in{grid-template-columns:1fr}.dial{width:150px;height:150px}.step{grid-template-columns:38px minmax(0,1fr);gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="band top">
+  <div class="in">
+    <div>
+      <h1>Clocka testing checklist</h1>
+      <p>Everything to get Clocka to outside testers on iPhone and Android, one step at a time. Tick each step as you finish it; your ticks are remembered on this device.</p>
+      <div class="count" id="count">0 of 0 steps done</div>
+    </div>
+    <svg class="dial" id="dial" viewBox="0 0 200 200" role="img" aria-label="Progress dial"></svg>
+  </div>
+</header>
+
+<main class="band" id="list"></main>
+
+<script>
+{
+const IPHONE_CMD = 'bash <(curl -fsSL https://raw.githubusercontent.com/bisonicatech/bisonica-portal/claude/dementia-time-awareness-app-uhkavx/dayguide/scripts/build-iphone.sh)';
+const IPHONE_FALLBACK = 'cd ~/dayguide-build && git fetch -q --depth 1 origin claude/dementia-time-awareness-app-uhkavx && git stash -q; git reset -q --hard FETCH_HEAD && cd dayguide && npm install --no-audit --no-fund --loglevel=error && npx -y eas-cli@latest init && npx -y eas-cli@latest build --platform ios --profile production --auto-submit';
+const ANDROID_CMD = 'cd ~/dayguide-build && git fetch -q --depth 1 origin claude/dementia-time-awareness-app-uhkavx && git stash -q; git reset -q --hard FETCH_HEAD && cd dayguide && npm install --no-audit --no-fund --loglevel=error && npx -y eas-cli@latest init && npx -y eas-cli@latest build --platform android --profile production';
+const DEMO_SQL = `delete from dg_households
+ where code = '2468013579' or legacy_code = '2468013579'
+    or id in (select household_id from dg_link_codes where link_code = '24681357');
+
+with h as (
+  insert into dg_households (code, patient_name, carer_name, carer_phone, comp)
+  values (dg_new_code(), 'Margaret', 'Sam', '', true)
+  returning id
+)
+insert into dg_link_codes (link_code, household_id, expires_at, reusable)
+select '24681357', id, now() + interval '1 year', true from h;`;
+const BETA_DESC = 'Clocka is a gentle day clock for someone living with dementia. It shows the time, whether it is morning or night, and one simple thing to do now. Family members can help from their own phones: plan the day, go out with Out mode, and get check-in alerts.';
+const WHAT_TO_TEST = 'Please follow the tester briefing sent with your invite. Set up two phones (one as the clock, one as the family phone), link them with the 8-digit code, then try: changing messages, a reminder sound, night-time, Out mode and check-ins, the Call button and Premium (free in TestFlight). Send feedback with the form, or to info@clocka.co.uk.';
+const REVIEW_NOTES = 'No login is needed. To see the family features: choose "A family member or carer", then "I have a code", enter any name and the demo link code 24681357. To see the clock: choose "The person being cared for", enter any name and the same code (or leave it empty). Settings PIN 1234: hold the time on the clock for 3 seconds.';
+const ANDROID_NOTES = `<en-GB>
+Clocka test version: the gentle day clock for families living with dementia.
+
+Please try: setting up the clock and family phone and linking them with the 8-digit code, changing messages, reminder sounds, silent night-time, Out mode and check-ins, and the Call button.
+
+Thank you for testing! Feedback: info@clocka.co.uk
+</en-GB>`;
+const DROP_SQL = 'update public.dg_households set legacy_code = null where legacy_code is not null;';
+
+const c = (label, text) => ({ copy: text, label });
+const PHASES = [
+ { title: 'Get ready', where: 'Your browser · about 20 minutes', steps: [
+  { t: 'Check the website is live', b: [
+    'Open a <b>private browser window</b> (Safari: File → New Private Window) and visit each page:',
+    '<ul><li>https://clocka.co.uk</li><li>https://clocka.co.uk/privacy/</li><li>https://clocka.co.uk/support/</li></ul>',
+    'All three must load for anyone. Both stores check the privacy page.',
+    { tip: 'Not loading? In WordPress: <b>Settings → Reading</b>, untick "Discourage search engines" · <b>Settings → Permalinks</b>, choose "Post name" and Save · switch off any "coming soon" plugin.' } ] },
+  { t: 'Check info@clocka.co.uk receives email', b: [
+    'Send a short test email to <b>info@clocka.co.uk</b> from your Gmail and check it arrives. Testers and both stores will use this address.' ] },
+  { t: 'Create the demo family for the reviewers', b: [
+    'Go to <b>supabase.com</b> → your project → <span class="ui">SQL Editor</span> → <span class="ui">New query</span>.',
+    'Paste all of this, make sure nothing is highlighted, and tap <span class="ui">Run</span>. You should see "Success".',
+    c('Copy SQL', DEMO_SQL),
+    'This makes the demo link code <b>24681357</b> work. It is safe to run again.' ] },
+  { t: 'Create the tester feedback form', b: [
+    'Go to <b>script.google.com</b>, signed in as <b>bisonicatechnologies@gmail.com</b> (check the picture top right).',
+    'Tap <span class="ui">New project</span>, delete the sample code, and paste in all of <b>clocka-tester-feedback-google-forms.gs</b> (the file I sent). Tap <span class="ui">Save</span>, then <span class="ui">Run</span>.',
+    'Allow the permissions (Advanced → Go to project). Open <span class="ui">Execution log</span> and copy the <b>"Send this link to testers"</b> address. Keep it for step 21.' ] } ] },
+
+ { title: 'Build the new app versions', where: 'Terminal on your Mac · about 1 hour, mostly waiting', steps: [
+  { t: 'Open Terminal', b: [ 'Press <b>Cmd + Space</b>, type <b>Terminal</b> and press Enter.' ] },
+  { t: 'Build the iPhone app', b: [
+    'Paste this into Terminal and press Enter:', c('Copy command', IPHONE_CMD),
+    'If asked to log in to Expo or Apple, use your usual accounts. For anything about certificates or keys, answer <b>Y</b>. For the bundle identifier, press <b>Enter</b>.',
+    'It builds in Expo\'s cloud and sends the app to TestFlight by itself. Apple emails you when it has finished processing (15–30 minutes after the build).',
+    { tip: 'If it says "Could not resolve host", check your internet and try again, or use this instead:' },
+    c('Copy fallback command', IPHONE_FALLBACK) ] },
+  { t: 'Build the Android app', b: [
+    'When the iPhone build has started in the cloud, paste this and press Enter:', c('Copy command', ANDROID_CMD),
+    'If asked about the <b>Android Keystore</b>, answer <b>Y</b>. The build takes about 15–20 minutes.' ] },
+  { t: 'Download the Android app bundle', b: [
+    'Go to <b>expo.dev</b> → <span class="ui">Clocka</span> (or dayguide) → <span class="ui">Builds</span>.',
+    'Open the newest build marked <b>Android</b> and <b>production</b>, and tap <span class="ui">Download</span>. You get a file ending <b>.aab</b> in Downloads.' ] } ] },
+
+ { title: 'iPhone: TestFlight external testing', where: 'appstoreconnect.apple.com · 20 minutes, then about a day for Apple', steps: [
+  { t: 'Open TestFlight for Clocka', b: [ 'Go to <b>appstoreconnect.apple.com</b> → <span class="ui">Apps</span> → <span class="ui">Clocka</span> → the <span class="ui">TestFlight</span> tab.' ] },
+  { t: 'Check the new build is ready', b: [
+    'Under <b>iOS Builds</b>, the newest build (today\'s date) should say <b>Ready to Submit</b> or <b>Testing</b>.',
+    { tip: 'If it says <b>Missing Compliance</b>, tap it and answer <b>No</b> to the encryption question.' } ] },
+  { t: 'Fill in Test Information', b: [
+    'In the left menu, tap <span class="ui">Test Information</span> and fill in:',
+    '<b>Beta App Description:</b>', c('Copy description', BETA_DESC),
+    '<b>Feedback Email:</b> info@clocka.co.uk · <b>Marketing URL:</b> https://clocka.co.uk · <b>Privacy Policy URL:</b> https://clocka.co.uk/privacy/',
+    'Under <b>Beta App Review Information</b>: your name, phone and email; <b>untick "Sign-in required"</b>; and in <b>Notes</b>:', c('Copy review notes', REVIEW_NOTES),
+    'Tap <span class="ui">Save</span>.' ] },
+  { t: 'Create an external testing group', b: [ 'In the left menu, tap the <b>+</b> next to <span class="ui">External Testing</span>, name it <b>Friends</b>, and tap <span class="ui">Create</span>.' ] },
+  { t: 'Add the build and submit it for review', b: [
+    'In the Friends group, tap <b>+</b> next to <span class="ui">Builds</span>, choose the new build, and paste this as <b>What to Test</b>:', c('Copy what to test', WHAT_TO_TEST),
+    'Tap <span class="ui">Submit for Review</span>.' ] },
+  { t: 'Wait for Apple\'s approval email', b: [ 'Usually within 24 hours. The group then shows the build as <b>Testing</b>.' ] },
+  { t: 'Turn on the public link', b: [
+    'In the Friends group, tap <span class="ui">Enable Public Link</span>, set a tester limit (for example 100), and tap <span class="ui">Copy link</span>. Keep it for step 21.' ] } ] },
+
+ { title: 'Android: Google Play open testing', where: 'play.google.com/console · 30 minutes, then a few days for Google', steps: [
+  { t: 'Finish anything left on the Dashboard', b: [
+    'Go to <b>play.google.com/console</b>, signed in as <b>bisonicatechnologies@gmail.com</b>, open <span class="ui">Clocka</span> → <span class="ui">Dashboard</span>.',
+    'Every item under <b>"Set up your app"</b> needs a tick, and <span class="ui">App content</span> should show no ⚠️. The answers are in <b>google-play-listing.md</b>.',
+    { tip: 'Stuck on <b>Health apps</b> or any other question? Send Claude a screenshot of the options.' } ] },
+  { t: 'Choose the countries', b: [ 'Go to <span class="ui">Test and release → Testing → Open testing</span> → <span class="ui">Countries / regions</span> tab → <span class="ui">Add countries</span> → tick <b>United Kingdom</b> (and any others) → <span class="ui">Save</span>.' ] },
+  { t: 'Create the open testing release', b: [
+    'Still in Open testing, go to the <span class="ui">Releases</span> tab → <span class="ui">Create new release</span>.',
+    'Under <b>App bundles</b>, tap <span class="ui">Upload</span> and choose the <b>.aab</b> from step 8. In <b>Release notes</b>, paste:', c('Copy release notes', ANDROID_NOTES),
+    'Tap <span class="ui">Next</span>, then <span class="ui">Save</span>.' ] },
+  { t: 'Send it to Google for review', b: [
+    'Go to <span class="ui">Publishing overview</span> (left menu). Tap <span class="ui">Send changes for review</span> (or <span class="ui">Send for review</span>).',
+    'Google usually replies within a few days, sometimes up to a week. You get an email either way.' ] },
+  { t: 'Copy the Android join link', b: [ 'After approval: <span class="ui">Open testing</span> → <span class="ui">Testers</span> tab → <b>How testers join your test</b> → <span class="ui">Copy link</span>. Keep it for step 21.' ] } ] },
+
+ { title: 'Invite your testers', where: 'Email or WhatsApp · 15 minutes', steps: [
+  { t: 'Send the invite', b: [
+    'Send each tester the <b>tester briefing PDF</b> plus three links: the <b>iPhone</b> link (step 15), the <b>Android</b> link (step 20) and the <b>feedback form</b> (step 4).',
+    'A ready-made message is in <b>testing/README.md</b>. Ask people to test in pairs (one clock phone, one family phone).' ] },
+  { t: 'Keep a simple tester list', b: [ 'Name, iPhone or Android, date invited, feedback received. It makes chasing and re-inviting easy.' ] },
+  { t: 'Send Claude the feedback', b: [ 'After 1–2 weeks: open the form → <span class="ui">Responses</span> → the green Sheets icon → File → Download → CSV, and send it to Claude for a fix list.' ] } ] },
+
+ { title: 'Once everyone has the new versions', where: 'Supabase · 2 minutes', steps: [
+  { t: 'Switch off the old short family codes', b: [
+    'When every tester\'s phone has the new build and has opened Clocka once, run this in the Supabase <span class="ui">SQL Editor</span>:', c('Copy SQL', DROP_SQL) ] } ] }
+];
+
+const KEY = 'clocka-checklist-v1';
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+let n = 0;
+const copies = [];
+const html = PHASES.map(p => `<section><div class="phase"><h2>${p.title}</h2><span class="where">${p.where}</span></div><ol>` +
+  p.steps.map(s => { n++; const id = 's' + n;
+    const body = s.b.map(x => typeof x === 'string' ? (x.startsWith('<ul>') ? x : `<p>${x}</p>`)
+      : x.tip ? `<p class="tip">${x.tip}</p>`
+      : (copies.push(x.copy), `<div class="copy"><pre>${esc(x.copy)}</pre><button type="button" data-c="${copies.length - 1}">${x.label}</button></div>`)).join('');
+    return `<li class="step${done[id] ? ' done' : ''}" id="row-${id}"><input type="checkbox" class="box" id="${id}" aria-label="Done: ${esc(s.t)}"${done[id] ? ' checked' : ''}><div><h3><label for="${id}"><span class="num">${n}.</span>${s.t}</label></h3><div class="body">${body}</div></div></li>`;
+  }).join('') + '</ol></section>').join('');
+const TOTAL = n;
+const list = document.getElementById('list');
+list.innerHTML = html + '<button type="button" class="reset" id="reset">Clear all ticks</button><p class="foot">Questions at any step: send Claude a screenshot. Never paste passwords or secret keys into the chat.</p>';
+
+const dial = document.getElementById('dial');
+const count = document.getElementById('count');
+function drawDial() {
+  const k = Object.values(done).filter(Boolean).length;
+  let ticks = '';
+  for (let i = 0; i < TOTAL; i++) {
+    const a = (i / TOTAL) * Math.PI * 2 - Math.PI / 2;
+    const x1 = 100 + Math.cos(a) * 70, y1 = 100 + Math.sin(a) * 70, x2 = 100 + Math.cos(a) * 88, y2 = 100 + Math.sin(a) * 88;
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${i < k ? '#ffd447' : 'rgba(255,255,255,.22)'}" stroke-width="7" stroke-linecap="round"/>`;
+  }
+  const a = (k / TOTAL) * Math.PI * 2 - Math.PI / 2;
+  dial.innerHTML = `<circle cx="100" cy="100" r="62" fill="#fffdf4" stroke="#ffd447" stroke-width="5"/>${ticks}` +
+    `<line x1="100" y1="100" x2="${(100 + Math.cos(a) * 44).toFixed(1)}" y2="${(100 + Math.sin(a) * 44).toFixed(1)}" stroke="#1f3b73" stroke-width="6" stroke-linecap="round"/>` +
+    `<circle cx="100" cy="100" r="7" fill="#1f3b73"/><text x="100" y="138" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="20" fill="#1f3b73">${k}/${TOTAL}</text>`;
+  count.textContent = k === TOTAL ? `All ${TOTAL} steps done. Testing is under way!` : `${k} of ${TOTAL} steps done`;
+}
+
+list.addEventListener('change', e => {
+  if (!e.target.classList.contains('box')) return;
+  done[e.target.id] = e.target.checked;
+  document.getElementById('row-' + e.target.id).classList.toggle('done', e.target.checked);
+  save(); drawDial();
+});
+list.addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]');
+  if (b) {
+    const text = copies[+b.dataset.c], label = b.textContent;
+    const ok = () => { b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = label; }, 1600); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press Cmd + C'; setTimeout(() => { b.textContent = label; }, 2500); };
+    try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (err) { fallback(); }
+  }
+  if (e.target.id === 'reset') {
+    if (e.target.dataset.sure) {
+      done = {}; save();
+      list.querySelectorAll('.box').forEach(x => { x.checked = false; document.getElementById('row-' + x.id).classList.remove('done'); });
+      e.target.textContent = 'Clear all ticks'; delete e.target.dataset.sure; drawDial();
+    } else { e.target.dataset.sure = '1'; e.target.textContent = 'Tap again to clear every tick'; }
+  }
+});
+drawDial();
+}
+</script>
