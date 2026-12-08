@@ -123,6 +123,7 @@ const PHASES = [
     'Paste this into Terminal and press Enter:', c('Copy command', IPHONE_CMD),
     'If asked to log in to Expo or Apple, use your usual accounts. For anything about certificates or keys, answer <b>Y</b>. For the bundle identifier, press <b>Enter</b>.',
     'It builds in Expo\'s cloud and sends the app to TestFlight by itself. Apple emails you when it has finished processing (15–30 minutes after the build).',
+    { tip: 'If it says <b>"Apple Developer Program License Agreement Updated"</b> or <b>"agreement updates that must be resolved"</b>: go to <b>developer.apple.com/account</b>, sign in, accept the new agreement in the banner at the top, then also check <b>appstoreconnect.apple.com → Business</b> for anything to accept. Wait 5 minutes and run the command again.' },
     { tip: 'If it says "Could not resolve host", check your internet and try again, or use this instead:' },
     c('Copy fallback command', IPHONE_FALLBACK) ] },
   { t: 'Build the Android app', b: [
