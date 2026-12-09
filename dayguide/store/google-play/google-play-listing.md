@@ -85,16 +85,17 @@ Leave tablet screenshots and the video empty.
 ### App access
 Choose **"All or some functionality is restricted"** and add instructions:
 
-- Name: `Demo family`
-- Username / password: leave empty (there are no accounts)
+- Name: `No login needed`
+- Username / password: `No login needed` (there are no accounts)
 - Any other information:
 
 ```
-Clocka has no accounts or logins. To try the family features: open Clocka, choose "A family member or carer", then "I have a code". Enter any name and the demo link code 24681357, then tap Continue. To see the clock used by the person being cared for, reinstall or use a second device, choose "The person being cared for", type any name, enter the demo link code 24681357 (or leave it empty) and tap Start. Settings PIN: 1234 (hold the time for 3 seconds to open settings).
+Clocka has no accounts or logins. Open Clocka, choose "A family member or carer", then "Set up for the first time", enter any names and tap Continue to see the family features. To see the clock used by the person being cared for, reinstall (or use a second device), choose "The person being cared for", enter any name, leave the link code empty and tap Start. Settings PIN: 1234 (hold the time on the clock for 3 seconds).
 ```
 
-> The demo family must exist in Supabase (SQL in `store/app-store-listing.md`)
-> and stay there until Google has approved the app.
+> If you've created the demo family in Supabase (SQL in `store/app-store-listing.md`),
+> you can add: "To see a family with Premium already on, choose 'I have a code' and
+> enter the demo link code 24681357."
 
 ### Ads
 **No**, my app does not contain ads.
@@ -157,8 +158,8 @@ Do **not** tick: Location, Health and fitness, Contacts, Photos, Audio, Files, C
 Web browsing, App info and performance, Email address, User IDs.
 
 ### Government ID / Advertising ID
-- Advertising ID: **No**, Clocka doesn't use it. (If Play warns that the app's
-  manifest includes the AD_ID permission, tell me and I'll remove it.)
+- Advertising ID: **No**, Clocka doesn't use it. The AD_ID permission is blocked
+  in builds from 30 November 2026 onwards; upload one of those.
 
 ---
 
@@ -166,7 +167,7 @@ Web browsing, App info and performance, Email address, User IDs.
 
 1. Store listing, Store settings and every App content task show ✓.
 2. Website live: clocka.co.uk, /privacy/ and /support/ load in a private window.
-3. Demo family created (link code 24681357).
+3. Optional: demo family created (link code 24681357).
 4. **Test and release → Production → Create new release.** Use the latest .aab
    (or "Add from library"), add release notes (see below), choose **countries**
    (start with United Kingdom, or all), then **Review release → Start rollout**.
